@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>ProfKat – lokale Datenaufbereitung</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ProfKat Startseite">
+        <img class="university-logo" src="assets/universitaet-tuebingen.svg" alt="Universität Tübingen">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-label">ProfKat <small>Datenaufbereitung</small></span>
+      </a>
+      <span class="local-badge"><span aria-hidden="true"></span> Nur lokal auf diesem Gerät</span>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PROFKAT · TXT → JSON</p>
+          <h1>Personendaten prüfen und exportieren</h1>
+          <p class="intro-copy">Importiere eine Bio-TXT-Datei, kontrolliere die Einträge und exportiere die gefilterte Auswahl im ProfKat-JSON-Format.</p>
+        </div>
+        <label class="upload-button" for="file-input">
+          <span aria-hidden="true">＋</span> TXT-Datei importieren
+        </label>
+        <input id="file-input" type="file" accept=".txt,text/plain">
+      </section>
+
+      <section class="privacy-note" aria-label="Datenschutzhinweis">
+        <span class="privacy-icon" aria-hidden="true">●</span>
+        <p><strong>Datenschutz:</strong> Die Datei wird nur in diesem Browser verarbeitet. Es gibt keinen Upload und keine Speicherung auf einem Server.</p>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <div class="summary-grid" aria-live="polite">
+          <article class="summary-card">
+            <span class="summary-label">Eingelesene Einträge</span>
+            <strong id="stat-total">0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Ohne Auffälligkeiten</span>
+            <strong id="stat-clean">0</strong>
+          </article>
+          <article class="summary-card warning-card">
+            <span class="summary-label">Importprobleme</span>
+            <strong id="stat-import">0</strong>
+          </article>
+          <article class="summary-card warning-card">
+            <span class="summary-label">Format-Hinweise</span>
+            <strong id="stat-format">0</strong>
+          </article>
+        </div>
+
+        <section class="report panel">
+          <div class="report-title">
+            <div>
+              <p class="eyebrow">IMPORTPROTOKOLL</p>
+              <h2 id="report-heading">Prüfung abgeschlossen</h2>
+            </div>
+            <button id="report-toggle" class="text-button" type="button" aria-expanded="false">Details anzeigen</button>
+          </div>
+          <div id="report-details" class="report-details" hidden></div>
+        </section>
+
+        <section class="data-layout">
+          <div class="list-panel panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">DATENSÄTZE</p>
+                <h2>Einträge <span id="visible-count" class="count-pill">0</span></h2>
+              </div>
+              <button id="export-button" class="primary-button" type="button" disabled>JSON exportieren</button>
+            </div>
+
+            <div class="filters">
+              <label class="search-box">
+                <span class="sr-only">Einträge suchen</span>
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Name, Ort oder Kennung suchen">
+              </label>
+              <label class="select-filter">
+                <span class="sr-only">Geschlecht filtern</span>
+                <select id="gender-filter">
+                  <option value="">Alle Geschlechter</option>
+                  <option value="männlich">Männlich</option>
+                  <option value="weiblich">Weiblich</option>
+                  <option value="unbekannt">Nicht angegeben / anderes</option>
+                </select>
+              </label>
+              <label class="select-filter">
+                <span class="sr-only">Fehler filtern</span>
+                <select id="issue-filter">
+                  <option value="">Alle Einträge</option>
+                  <option value="issues">Nur mit Hinweisen</option>
+                  <option value="clean">Nur ohne Hinweise</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Lebensdaten</th><th>Fakultät</th><th>Status</th></tr>
+                </thead>
+                <tbody id="record-list"></tbody>
+              </table>
+              <p id="empty-state" class="empty-state" hidden>Keine Einträge passen zu deiner Suche.</p>
+            </div>
+            <p id="file-label" class="file-label"></p>
+          </div>
+
+          <aside id="detail-panel" class="detail-panel panel">
+            <div class="detail-empty">
+              <span class="empty-illustration" aria-hidden="true">↖</span>
+              <h2>Eintrag auswählen</h2>
+              <p>Wähle links einen Datensatz aus, um Details und das zugehörige JSON anzuzeigen.</p>
+            </div>
+          </aside>
+        </section>
+      </section>
+
+      <section id="welcome" class="welcome panel">
+        <div class="welcome-icon" aria-hidden="true">TXT</div>
+        <div>
+          <p class="eyebrow">LOKALER WORKSPACE</p>
+          <h2>Beginne mit einer TXT-Datei</h2>
+          <p>Die Bio-Einträge werden anhand der ProfKat-Feldkennungen erkannt. Fehlerhafte oder nicht unterstützte Angaben werden im Protokoll hervorgehoben.</p>
+        </div>
+        <label class="secondary-button" for="file-input">Datei auswählen</label>
+      </section>
+
+      <footer class="footer">
+        <span>ProfKat Datenaufbereitung</span>
+        <span>Keine Netzwerkverbindung für die Datenverarbeitung erforderlich</span>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

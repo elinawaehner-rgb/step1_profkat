@@ -39,6 +39,17 @@ Die Anforderungen für die Umsetzung der Datenaufarbeitung sind in der Datei `ta
 Da ein Webseiten-basiertes Interface zu erstellen ist, muss der Inhalt (die Webseite) des Repositorys lokal auf dem Rechner ausgeführt werden.
 Hierzu kann ein lokaler Webserver verwendet werden, was am einfachsten mit Python realisiert werden kann.
 
+Die Anwendung ist eine rein clientseitige Webseite: TXT-Dateien werden im Browser eingelesen und dort verarbeitet. Sie werden weder hochgeladen noch dauerhaft gespeichert. Die JSON-Datei wird lokal über den Browser heruntergeladen.
+
+### Verarbeitung mit der ProfKat-Weboberfläche
+
+1. Starten Sie den lokalen Webserver wie unten beschrieben und öffnen Sie [http://localhost:8000](http://localhost:8000).
+2. Wählen Sie **TXT-Datei importieren** und öffnen Sie eine Bio-TXT-Datei.
+3. Prüfen Sie die Einträge, filtern Sie nach Bedarf und wählen Sie einen Eintrag für die Detail- und JSON-Ansicht.
+4. **JSON exportieren** lädt alle aktuell gefilterten Einträge als JSON-Array herunter.
+
+Import- und Format-Hinweise werden im Protokoll und direkt am jeweiligen Eintrag angezeigt. Nicht im Zielschema enthaltene Felder werden nicht exportiert und als Hinweis markiert. Bitte prüfen Sie die exportierten Daten vor ihrer Weiterverwendung.
+
 ### Schritt 1 - Clonen des Repositorys
 
 Um die Webseite lokal auszuführen, muss das Repository zunächst auf den lokalen Rechner geklont werden.
